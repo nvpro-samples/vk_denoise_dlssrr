@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024-2025, NVIDIA CORPORATION.  All rights reserved.
+ * Copyright (c) 2024-2026, NVIDIA CORPORATION.  All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  *
- * SPDX-FileCopyrightText: Copyright (c) 2024-2025 NVIDIA CORPORATION
+ * SPDX-FileCopyrightText: Copyright (c) 2024-2026 NVIDIA CORPORATION
  * SPDX-License-Identifier: Apache-2.0
  */
 #include "dlssrr_wrapper.hpp"
@@ -299,10 +299,15 @@ void DlssRR::deinit()
 {
   if(m_dlssdHandle)
   {
-    NVSDK_NGX_VULKAN_ReleaseFeature(m_dlssdHandle);
+    m_ngxParams->Set(NVSDK_NGX_Parameter_FreeMemOnReleaseFeature, 1);
+    NGX_CHECK(NVSDK_NGX_VULKAN_ReleaseFeature(m_dlssdHandle));
   }
   m_dlssdHandle = nullptr;
   m_device      = VK_NULL_HANDLE;
+  m_ngxParams   = nullptr;
+  m_inputSize   = {};
+  m_outputSize  = {};
+  m_resources.fill({});
 }
 
 DlssRR::~DlssRR()

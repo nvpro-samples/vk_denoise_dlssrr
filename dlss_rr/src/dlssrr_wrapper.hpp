@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024-2025, NVIDIA CORPORATION.  All rights reserved.
+ * Copyright (c) 2024-2026, NVIDIA CORPORATION.  All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  *
- * SPDX-FileCopyrightText: Copyright (c) 2024-2025 NVIDIA CORPORATION
+ * SPDX-FileCopyrightText: Copyright (c) 2024-2026 NVIDIA CORPORATION
  * SPDX-License-Identifier: Apache-2.0
  */
 #pragma once
@@ -185,7 +185,7 @@ private:
   VkDevice                                        m_device      = VK_NULL_HANDLE;
   NVSDK_NGX_Parameter*                            m_ngxParams   = nullptr;
   NVSDK_NGX_Handle*                               m_dlssdHandle = nullptr;
-  VkExtent2D                                      m_inputSize;
-  VkExtent2D                                      m_outputSize;
+  VkExtent2D                                      m_inputSize   = {};
+  VkExtent2D                                      m_outputSize  = {};
   std::array<NVSDK_NGX_Resource_VK, RESOURCE_NUM> m_resources;
 };

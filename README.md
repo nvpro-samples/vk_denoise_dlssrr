@@ -15,10 +15,10 @@ automatically pulled from [https://github.com/NVIDIA/DLSS](https://github.com/NV
 
 ## CMake integration
 
-`CMakeLists.txt` uses nvpro_core's [`ngx.cmake`]() script to download the DLSS-RR
+`CMakeLists.txt` uses nvpro_core2's `FindNGX.cmake` module to download the DLSS-RR
 SDK at configuration time. Since DLSS-RR itself does not offer direct CMake
 integration and comes as a "snippet" which plugs into the NGX framework,
-`nvpro_core2/ngx.cmake` adds NGX as an imported library to the CMake build.
+`nvpro_core2/cmake/FindNGX.cmake` adds NGX as an imported library to the CMake build.
 
 `dlss_rr/CMakeLists.txt` then copies the DLSS shared libraries to the build and
 install directories:
